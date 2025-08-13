@@ -1,0 +1,6 @@
+@ScopeSense_HostAddress = http://localhost:5113
+
+GET {{ScopeSense_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
