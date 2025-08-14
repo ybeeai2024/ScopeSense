@@ -32,7 +32,7 @@ Given the following project description, break it down into:
 3. Required team roles
 4. Assumptions made
 5. Potential technical risks
-Return as JSON: {{ ""tasks"":[], ""time_estimate"":"""", ""roles"":[], ""assumptions"":[], ""risks"":[] }}
+Return only valid JSON in this exact format with no extra text or markdown: {{ ""tasks"":[], ""time_estimate"":"""", ""roles"":[], ""assumptions"":[], ""risks"":[] }}
 Description: ""{request.Description}""
 ";
 
@@ -70,6 +70,6 @@ Description: ""{request.Description}""
 
     public class ProjectDescription
     {
-        public required string Description { get; set; }
+        public string? Description { get; set; }
     }
 }
