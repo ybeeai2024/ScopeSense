@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ScopeSense")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+05ac09d8a915182c04bb3bf46c3309f50be18fdb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f11bf6cb770afc8925f4793428da9d4175d1193")]
 [assembly: System.Reflection.AssemblyProductAttribute("ScopeSense")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ScopeSense")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
