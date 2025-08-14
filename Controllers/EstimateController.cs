@@ -3,7 +3,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 
-namespace ScopeEstimatorAPI.Controllers
+namespace ScopeSense.Controllers
 {
     [ApiController]
     [Route("[controller]")]
@@ -70,6 +70,6 @@ Description: ""{request.Description}""
 
     public class ProjectDescription
     {
-        public string Description { get; set; }
+        public required string Description { get; set; }
     }
 }
