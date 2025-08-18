@@ -1,0 +1,19 @@
+{
+  "name": "scopesense-lwc",
+  "version": "1.0.0",
+  "description": "LWC frontend for ScopeSense",
+  "scripts": {
+    "start": "rollup -c -w",
+    "build": "rollup -c"
+  },
+  "dependencies": {
+    "@lwc/engine-dom": "latest",
+    "@lwc/synthetic-shadow": "^8.21.2"
+  },
+  "devDependencies": {
+    "@lwc/rollup-plugin": "latest",
+    "rollup": "^4.0.0",
+  "serve": "latest",
+  "@rollup/plugin-replace": "latest"
+  }
+}

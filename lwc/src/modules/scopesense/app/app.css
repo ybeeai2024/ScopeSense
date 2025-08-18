@@ -1,0 +1,97 @@
+/* App component styles */
+/* Container */
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    padding: 32px 24px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+.logo {
+    height: 64px;
+    border-radius: 8px;
+    background: #f4f4f4;
+    padding: 8px;
+}
+h1 {
+    color: #0070d2;
+    margin: 0 0 8px 0;
+    font-size: 2em;
+}
+p {
+    font-size: 1.1em;
+    color: #444;
+    margin: 0;
+}
+
+/* Main */
+.main {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+label {
+    font-weight: 500;
+    color: #333;
+}
+input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.2s;
+}
+input[type="text"]:focus {
+    border-color: #0070d2;
+    outline: none;
+}
+button {
+    background: #0070d2;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+    align-self: flex-start;
+}
+button:hover {
+    background: #005fa3;
+}
+.result-group {
+    background: #f4f4f4;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+h2 {
+    margin-top: 0;
+    color: #0070d2;
+    font-size: 1.2em;
+}
+pre {
+    font-size: 1em;
+    color: #222;
+    background: none;
+    border: none;
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
