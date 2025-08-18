@@ -1,0 +1,22 @@
+<template>
+    <div class="container">
+        <header class="header">
+            <img src="https://lwc.dev/assets/images/logo.svg" alt="LWC Logo" class="logo" />
+            <div>
+                <h1>{message}</h1>
+                <p>Enter a project description below to get an AI-powered estimate.</p>
+            </div>
+        </header>
+        <main class="main">
+            <div class="input-group">
+                <label for="descInput">Project Description</label>
+                <input id="descInput" type="text" value={description} oninput={handleInput} placeholder="Describe your project..." />
+                <button onclick={getEstimate}>Get Estimate</button>
+            </div>
+            <div class="result-group">
+                <h2>Estimate</h2>
+                <pre class="json-output">{prettyEstimate}</pre>
+            </div>
+        </main>
+    </div>
+</template>
