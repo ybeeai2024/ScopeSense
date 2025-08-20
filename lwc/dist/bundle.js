@@ -7123,18 +7123,32 @@
 
     function stylesheet(token, useActualHostSelector, useNativeDirPseudoclass) {
       var shadowSelector = token ? ("[" + token + "]") : "";
-      return ".container" + shadowSelector + " {max-width: 700px;margin: 40px auto;background: #fff;border-radius: 12px;box-shadow: 0 2px 16px rgba(0,0,0,0.08);padding: 32px 24px;font-family: 'Segoe UI', Arial, sans-serif;}.header" + shadowSelector + " {display: flex;align-items: center;gap: 24px;margin-bottom: 32px;}.logo" + shadowSelector + " {height: 64px;border-radius: 8px;background: #f4f4f4;padding: 8px;}h1" + shadowSelector + " {color: #0070d2;margin: 0 0 8px 0;font-size: 2em;}p" + shadowSelector + " {font-size: 1.1em;color: #444;margin: 0;}.main" + shadowSelector + " {display: flex;flex-direction: column;gap: 32px;}.input-group" + shadowSelector + " {display: flex;flex-direction: column;gap: 12px;}label" + shadowSelector + " {font-weight: 500;color: #333;}input[type=\"text\"]" + shadowSelector + " {padding: 10px;border: 1px solid #ccc;border-radius: 6px;font-size: 1em;transition: border-color 0.2s;}input[type=\"text\"]:focus" + shadowSelector + " {border-color: #0070d2;outline: none;}button" + shadowSelector + " {background: #0070d2;color: #fff;border: none;border-radius: 6px;padding: 10px 20px;font-size: 1em;cursor: pointer;transition: background 0.2s;margin-top: 8px;align-self: flex-start;}button:hover" + shadowSelector + " {background: #005fa3;}.result-group" + shadowSelector + " {background: #f4f4f4;border-radius: 8px;padding: 20px;box-shadow: 0 1px 4px rgba(0,0,0,0.04);}h2" + shadowSelector + " {margin-top: 0;color: #0070d2;font-size: 1.2em;}pre" + shadowSelector + " {font-size: 1em;color: #222;background: none;border: none;margin: 0;white-space: pre-wrap;word-break: break-word;}";
+      return ".container-root" + shadowSelector + " {max-width: 900px;margin: 40px auto;padding: 32px 24px;background: #fff;border-radius: 12px;box-shadow: 0 4px 20px rgba(0,0,0,0.08);font-family: 'Segoe UI', Arial, sans-serif;}.header" + shadowSelector + " {display: flex;align-items: center;gap: 24px;margin-bottom: 32px;}.logo" + shadowSelector + " {height: 64px;border-radius: 8px;background: #f4f4f4;padding: 8px;}h1" + shadowSelector + " {color: #0070d2;margin: 0 0 8px 0;font-size: 2em;}p" + shadowSelector + " {font-size: 1.1em;color: #444;margin: 0;}.input-group" + shadowSelector + " {display: flex;flex-direction: column;gap: 12px;margin-bottom: 24px;}label" + shadowSelector + " {font-weight: 500;color: #333;}textarea" + shadowSelector + " {padding: 12px;border: 1px solid #ccc;border-radius: 6px;font-size: 1em;resize: vertical;transition: border-color 0.2s;}textarea:focus" + shadowSelector + " {border-color: #0070d2;outline: none;}button.primary" + shadowSelector + " {background: #0070d2;color: #fff;border: none;border-radius: 6px;padding: 10px 20px;font-size: 1em;cursor: pointer;transition: background 0.2s;align-self: flex-start;}button.primary:hover:not(:disabled)" + shadowSelector + " {background: #005fa3;}button:disabled" + shadowSelector + " {opacity: 0.6;cursor: not-allowed;}.error" + shadowSelector + " {color: #b00020;background: #fdd;padding: 12px;border-radius: 6px;margin-bottom: 16px;}.cards" + shadowSelector + " {display: grid;grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));gap: 16px;}.card" + shadowSelector + " {background: #f4f6f9;border-radius: 8px;padding: 16px;box-shadow: 0 2px 8px rgba(0,0,0,0.04);display: flex;flex-direction: column;gap: 8px;}.card" + shadowSelector + " h3" + shadowSelector + " {margin: 0;font-size: 1.1em;color: #0070d2;}.card" + shadowSelector + " p" + shadowSelector + " {margin: 0;color: #333;}.icon" + shadowSelector + " {font-size: 1.5em;}.badge-group" + shadowSelector + " {display: flex;flex-wrap: wrap;gap: 6px;}.badge" + shadowSelector + " {padding: 4px 10px;font-size: 0.9em;border-radius: 12px;background: #e0e5eb;color: #333;}.task-badge" + shadowSelector + " {background: #d0ebff;color: #005fa3;}.role-badge" + shadowSelector + " {background: #ffe0ac;color: #a35f00;}.assumption-badge" + shadowSelector + " {background: #e0ffd6;color: #2a7d00;}.risk-badge" + shadowSelector + " {background: #ffd6d6;color: #b00020;}.actions" + shadowSelector + " {margin-top: 24px;display: flex;gap: 12px;}.actions" + shadowSelector + " button" + shadowSelector + " {background: #0070d2;color: #fff;border: none;border-radius: 6px;padding: 8px 16px;cursor: pointer;transition: background 0.2s;}.actions" + shadowSelector + " button:hover" + shadowSelector + " {background: #005fa3;}";
       /*LWC compiler v8.21.2*/
     }
     var _implicitStylesheets = [stylesheet];
 
     const $fragment1 = parseFragment`<header class="header${0}"${2}><img src="https://lwc.dev/assets/images/logo.svg" alt="LWC Logo" class="logo${0}"${2}><div${3}><h1${3}>${"t4"}</h1><p${3}>Enter a project description below to get an AI-powered estimate.</p></div></header>`;
-    const $fragment2 = parseFragment`<label${"a0:for"}${3}>Project Description</label>`;
-    const $fragment3 = parseFragment`<button${3}>Get Estimate</button>`;
-    const $fragment4 = parseFragment`<div class="result-group${0}"${2}><h2${3}>Estimate</h2><pre class="json-output${0}"${2}>${"t4"}</pre></div>`;
+    const $fragment2 = parseFragment`<div class="input-group${0}"${2}><label${"a1:for"}${3}>Project Description</label><textarea${"a3:id"} placeholder="Describe your project..." rows="3"${3}></textarea><button class="primary${0}"${"a4:disabled"}${2}>${"t5"}</button></div>`;
+    const $fragment3 = parseFragment`<div class="error${0}"${2}>${"t1"}</div>`;
+    const $fragment4 = parseFragment`<h2${3}>Estimate</h2>`;
+    const $fragment5 = parseFragment`<span class="icon${0}"${2}>📝</span>`;
+    const $fragment6 = parseFragment`<h3${3}>Tasks</h3>`;
+    const $fragment7 = parseFragment`<span class="badge task-badge${0}"${2}>${"t1"}</span>`;
+    const $fragment8 = parseFragment`<div class="card time-card${0}"${2}><span class="icon${0}"${2}>⏱️</span><h3${3}>Estimated Time</h3><p${3}>${"t6"}</p></div>`;
+    const $fragment9 = parseFragment`<span class="icon${0}"${2}>👥</span>`;
+    const $fragment10 = parseFragment`<h3${3}>Roles</h3>`;
+    const $fragment11 = parseFragment`<span class="badge role-badge${0}"${2}>${"t1"}</span>`;
+    const $fragment12 = parseFragment`<span class="icon${0}"${2}>🧾</span>`;
+    const $fragment13 = parseFragment`<h3${3}>Assumptions</h3>`;
+    const $fragment14 = parseFragment`<span class="badge assumption-badge${0}"${2}>${"t1"}</span>`;
+    const $fragment15 = parseFragment`<span class="icon${0}"${2}>⚠️</span>`;
+    const $fragment16 = parseFragment`<h3${3}>Risks</h3>`;
+    const $fragment17 = parseFragment`<span class="badge risk-badge${0}"${2}>${"t1"}</span>`;
+    const $fragment18 = parseFragment`<div class="actions${0}"${2}><button${3}>📋 Copy JSON</button><button${3}>💾 Download JSON</button></div>`;
     const stc0 = {
       classMap: {
-        "container": true
+        "container-root": true
       },
       key: 0
     };
@@ -7146,35 +7160,100 @@
     };
     const stc2 = {
       classMap: {
-        "input-group": true
+        "cards": true
       },
-      key: 4
+      key: 10
+    };
+    const stc3 = {
+      classMap: {
+        "card": true,
+        "task-card": true
+      },
+      key: 11
+    };
+    const stc4 = {
+      classMap: {
+        "badge-group": true
+      },
+      key: 16
+    };
+    const stc5 = {
+      classMap: {
+        "card": true,
+        "role-card": true
+      },
+      key: 21
+    };
+    const stc6 = {
+      classMap: {
+        "badge-group": true
+      },
+      key: 26
+    };
+    const stc7 = {
+      classMap: {
+        "card": true,
+        "assumption-card": true
+      },
+      key: 29
+    };
+    const stc8 = {
+      classMap: {
+        "badge-group": true
+      },
+      key: 34
+    };
+    const stc9 = {
+      classMap: {
+        "card": true,
+        "risk-card": true
+      },
+      key: 37
+    };
+    const stc10 = {
+      classMap: {
+        "badge-group": true
+      },
+      key: 42
     };
     function tmpl($api, $cmp, $slotset, $ctx) {
-      const {d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, gid: api_scoped_id, b: api_bind, h: api_element} = $api;
-      const {_m0, _m1, _m2} = $ctx;
-      return [api_element("div", stc0, [api_static_fragment($fragment1, 2, [api_static_part(4, null, api_dynamic_text($cmp.message))]), api_element("main", stc1, [api_element("div", stc2, [api_static_fragment($fragment2, 6, [api_static_part(0, {
+      const {d: api_dynamic_text, sp: api_static_part, st: api_static_fragment, gid: api_scoped_id, b: api_bind, k: api_key, i: api_iterator, h: api_element} = $api;
+      const {_m0, _m1, _m2, _m3} = $ctx;
+      return [api_element("div", stc0, [api_static_fragment($fragment1, 2, [api_static_part(4, null, api_dynamic_text($cmp.message))]), api_element("main", stc1, [api_static_fragment($fragment2, 5, [api_static_part(1, {
         attrs: {
           "for": api_scoped_id("descInput")
         }
-      }, null)]), api_element("input", {
-        attrs: {
-          "id": api_scoped_id("descInput"),
-          "type": "text",
-          "placeholder": "Describe your project..."
-        },
-        props: {
-          "value": $cmp.description
-        },
-        key: 7,
+      }, null), api_static_part(3, {
         on: _m0 || ($ctx._m0 = {
           "input": api_bind($cmp.handleInput)
-        })
-      }), api_static_fragment($fragment3, 9, [api_static_part(0, {
-        on: _m2 || ($ctx._m2 = {
+        }),
+        attrs: {
+          "id": api_scoped_id("descInput")
+        }
+      }, null), api_static_part(4, {
+        on: _m1 || ($ctx._m1 = {
           "click": api_bind($cmp.getEstimate)
+        }),
+        attrs: {
+          "disabled": $cmp.isLoading ? "" : null
+        }
+      }, null), api_static_part(5, null, api_dynamic_text($cmp.estimateButtonLabel))]), $cmp.estimateError ? api_static_fragment($fragment3, 7, [api_static_part(1, null, api_dynamic_text($cmp.estimateError))]) : null, $cmp.hasEstimate ? api_static_fragment($fragment4, 9) : null, $cmp.hasEstimate ? api_element("div", stc2, [$cmp.tasks ? api_element("div", stc3, [api_static_fragment($fragment5, 13), api_static_fragment($fragment6, 15), api_element("div", stc4, api_iterator($cmp.tasks, function (task) {
+        return api_static_fragment($fragment7, api_key(18, task), [api_static_part(1, null, api_dynamic_text(task))]);
+      }))]) : null, $cmp.timeEstimate ? api_static_fragment($fragment8, 20, [api_static_part(6, null, api_dynamic_text($cmp.timeEstimate))]) : null, $cmp.roles ? api_element("div", stc5, [api_static_fragment($fragment9, 23), api_static_fragment($fragment10, 25), api_element("div", stc6, api_iterator($cmp.roles, function (role) {
+        return api_static_fragment($fragment11, api_key(28, role), [api_static_part(1, null, api_dynamic_text(role))]);
+      }))]) : null, $cmp.assumptions ? api_element("div", stc7, [api_static_fragment($fragment12, 31), api_static_fragment($fragment13, 33), api_element("div", stc8, api_iterator($cmp.assumptions, function (assumption) {
+        return api_static_fragment($fragment14, api_key(36, assumption), [api_static_part(1, null, api_dynamic_text(assumption))]);
+      }))]) : null, $cmp.risks ? api_element("div", stc9, [api_static_fragment($fragment15, 39), api_static_fragment($fragment16, 41), api_element("div", stc10, api_iterator($cmp.risks, function (risk) {
+        return api_static_fragment($fragment17, api_key(44, risk), [api_static_part(1, null, api_dynamic_text(risk))]);
+      }))]) : null]) : null, $cmp.hasEstimate ? api_static_fragment($fragment18, 46, [api_static_part(1, {
+        on: _m2 || ($ctx._m2 = {
+          "click": api_bind($cmp.copyJSON)
         })
-      }, null)])]), api_static_fragment($fragment4, 11, [api_static_part(4, null, api_dynamic_text($cmp.prettyEstimate))])])])];
+      }, null), api_static_part(3, {
+        on: _m3 || ($ctx._m3 = {
+          "click": api_bind($cmp.downloadJSON)
+        })
+      }, null)]) : null])])];
       /*LWC compiler v8.21.2*/
     }
     var _tmpl = registerTemplate(tmpl);
@@ -7190,11 +7269,36 @@
       constructor(...args) {
         super(...args);
         this.message = 'Welcome to ScopeSense LWC!';
-        this.estimate = null;
         this.description = '';
+        this.estimate = null;
+        this.isLoading = false;
       }
       handleInput(event) {
         this.description = event.target.value;
+      }
+      get estimateButtonLabel() {
+        return this.isLoading ? 'Estimating...' : 'Get Estimate';
+      }
+      get estimateError() {
+        return this.estimate && this.estimate.error ? this.estimate.error : null;
+      }
+      get hasEstimate() {
+        return this.estimate && !this.estimate.error;
+      }
+      get tasks() {
+        return this.hasEstimate && this.estimate.tasks ? this.estimate.tasks : [];
+      }
+      get roles() {
+        return this.hasEstimate && this.estimate.roles ? this.estimate.roles : [];
+      }
+      get assumptions() {
+        return this.hasEstimate && this.estimate.assumptions ? this.estimate.assumptions : [];
+      }
+      get risks() {
+        return this.hasEstimate && this.estimate.risks ? this.estimate.risks : [];
+      }
+      get timeEstimate() {
+        return this.hasEstimate && this.estimate.time_estimate ? this.estimate.time_estimate : '';
       }
       getEstimate() {
         if (!this.description) {
@@ -7203,6 +7307,7 @@
           };
           return;
         }
+        this.isLoading = true;
         fetch('http://localhost:5113/Estimate', {
           method: 'POST',
           headers: {
@@ -7213,27 +7318,34 @@
           })
         }).then(response => response.json()).then(data => {
           this.estimate = data;
-        }).catch(error => {
+          this.isLoading = false;
+        }).catch(() => {
           this.estimate = {
             error: 'Error connecting to backend'
           };
+          this.isLoading = false;
         });
       }
-      get estimateEntries() {
-        if (!this.estimate) return [];
-        return Object.entries(this.estimate);
+      copyJSON() {
+        if (!this.hasEstimate) return;
+        navigator.clipboard.writeText(JSON.stringify(this.estimate, null, 2));
       }
-      get prettyEstimate() {
-        if (!this.estimate) return '';
-        if (typeof this.estimate === 'object') {
-          return JSON.stringify(this.estimate, null, 2);
-        }
-        return this.estimate;
+      downloadJSON() {
+        if (!this.hasEstimate) return;
+        const blob = new Blob([JSON.stringify(this.estimate, null, 2)], {
+          type: 'application/json'
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'estimate.json';
+        a.click();
+        URL.revokeObjectURL(url);
       }
       /*LWC compiler v8.21.2*/
     }
     registerDecorators(App, {
-      fields: ["message", "estimate", "description"]
+      fields: ["message", "description", "estimate", "isLoading"]
     });
     const __lwc_component_class_internal = registerComponent(App, {
       tmpl: _tmpl,

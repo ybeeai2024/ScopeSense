@@ -1,12 +1,11 @@
-/* App component styles */
-/* Container */
-.container {
-    max-width: 700px;
+/* Root container */
+.container-root {
+    max-width: 900px;
     margin: 40px auto;
+    padding: 32px 24px;
     background: #fff;
     border-radius: 12px;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.08);
-    padding: 32px 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
     font-family: 'Segoe UI', Arial, sans-serif;
 }
 
@@ -34,33 +33,30 @@ p {
     margin: 0;
 }
 
-/* Main */
-.main {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-}
+/* Input group */
 .input-group {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    margin-bottom: 24px;
 }
 label {
     font-weight: 500;
     color: #333;
 }
-input[type="text"] {
-    padding: 10px;
+textarea {
+    padding: 12px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 1em;
+    resize: vertical;
     transition: border-color 0.2s;
 }
-input[type="text"]:focus {
+textarea:focus {
     border-color: #0070d2;
     outline: none;
 }
-button {
+button.primary {
     background: #0070d2;
     color: #fff;
     border: none;
@@ -69,29 +65,92 @@ button {
     font-size: 1em;
     cursor: pointer;
     transition: background 0.2s;
-    margin-top: 8px;
     align-self: flex-start;
 }
-button:hover {
+button.primary:hover:not(:disabled) {
     background: #005fa3;
 }
-.result-group {
-    background: #f4f4f4;
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Error message */
+.error {
+    color: #b00020;
+    background: #fdd;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+/* Cards container */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+/* Individual card */
+.card {
+    background: #f4f6f9;
     border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
-h2 {
-    margin-top: 0;
-    color: #0070d2;
-    font-size: 1.2em;
-}
-pre {
-    font-size: 1em;
-    color: #222;
-    background: none;
-    border: none;
+.card h3 {
     margin: 0;
-    white-space: pre-wrap;
-    word-break: break-word;
+    font-size: 1.1em;
+    color: #0070d2;
+}
+.card p {
+    margin: 0;
+    color: #333;
+}
+
+/* Icons in cards */
+.icon {
+    font-size: 1.5em;
+}
+
+/* Badges */
+.badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.badge {
+    padding: 4px 10px;
+    font-size: 0.9em;
+    border-radius: 12px;
+    background: #e0e5eb;
+    color: #333;
+}
+
+/* Custom badge colors */
+.task-badge { background: #d0ebff; color: #005fa3; }
+.role-badge { background: #ffe0ac; color: #a35f00; }
+.assumption-badge { background: #e0ffd6; color: #2a7d00; }
+.risk-badge { background: #ffd6d6; color: #b00020; }
+
+/* Action buttons */
+.actions {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+}
+.actions button {
+    background: #0070d2;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.actions button:hover {
+    background: #005fa3;
 }

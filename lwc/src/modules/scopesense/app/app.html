@@ -1,5 +1,6 @@
 <template>
-    <div class="container">
+    <div class="container-root">
+        <!-- Header -->
         <header class="header">
             <img src="https://lwc.dev/assets/images/logo.svg" alt="LWC Logo" class="logo" />
             <div>
@@ -7,16 +8,95 @@
                 <p>Enter a project description below to get an AI-powered estimate.</p>
             </div>
         </header>
+
+        <!-- Main -->
         <main class="main">
+            <!-- Input -->
             <div class="input-group">
                 <label for="descInput">Project Description</label>
-                <input id="descInput" type="text" value={description} oninput={handleInput} placeholder="Describe your project..." />
-                <button onclick={getEstimate}>Get Estimate</button>
+                <textarea id="descInput" oninput={handleInput} placeholder="Describe your project..." rows="3"></textarea>
+                <button class="primary" onclick={getEstimate} disabled={isLoading}>
+                    {estimateButtonLabel}
+                </button>
             </div>
-            <div class="result-group">
+
+            <!-- Error -->
+            <template if:true={estimateError}>
+                <div class="error">{estimateError}</div>
+            </template>
+
+            <!-- Estimate Cards -->
+            <template if:true={hasEstimate}>
                 <h2>Estimate</h2>
-                <pre class="json-output">{prettyEstimate}</pre>
-            </div>
+                <div class="cards">
+                    <!-- Tasks -->
+                    <template if:true={tasks}>
+                        <div class="card task-card">
+                            <span class="icon">📝</span>
+                            <h3>Tasks</h3>
+                            <div class="badge-group">
+                                <template for:each={tasks} for:item="task">
+                                    <span key={task} class="badge task-badge">{task}</span>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Time -->
+                    <template if:true={timeEstimate}>
+                        <div class="card time-card">
+                            <span class="icon">⏱️</span>
+                            <h3>Estimated Time</h3>
+                            <p>{timeEstimate}</p>
+                        </div>
+                    </template>
+
+                    <!-- Roles -->
+                    <template if:true={roles}>
+                        <div class="card role-card">
+                            <span class="icon">👥</span>
+                            <h3>Roles</h3>
+                            <div class="badge-group">
+                                <template for:each={roles} for:item="role">
+                                    <span key={role} class="badge role-badge">{role}</span>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Assumptions -->
+                    <template if:true={assumptions}>
+                        <div class="card assumption-card">
+                            <span class="icon">🧾</span>
+                            <h3>Assumptions</h3>
+                            <div class="badge-group">
+                                <template for:each={assumptions} for:item="assumption">
+                                    <span key={assumption} class="badge assumption-badge">{assumption}</span>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Risks -->
+                    <template if:true={risks}>
+                        <div class="card risk-card">
+                            <span class="icon">⚠️</span>
+                            <h3>Risks</h3>
+                            <div class="badge-group">
+                                <template for:each={risks} for:item="risk">
+                                    <span key={risk} class="badge risk-badge">{risk}</span>
+                                </template>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Actions -->
+                <div class="actions">
+                    <button onclick={copyJSON}>📋 Copy JSON</button>
+                    <button onclick={downloadJSON}>💾 Download JSON</button>
+                </div>
+            </template>
         </main>
     </div>
 </template>
